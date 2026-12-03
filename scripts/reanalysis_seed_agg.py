@@ -49,7 +49,7 @@ def main():
     print(f"  by-inst*cond n={len(agg2):4d} static={s.mean():5.2f} adaptive={a.mean():5.2f}"
           f"  p={p_ic:.2e}")
 
-    # ---------------- Phase 4: GNN vs heuristic, optimality gap --------------
+    # ---------------- Phase 4: GNN vs heuristic, gap to OR-Tools --------------
     p4 = pd.read_csv(ROOT / "results" / "phase4_full.csv")
     fe = p4[p4.is_feasible].copy()
     print("\n=== PHASE 4 (gap to OR-Tools, GNN vs heuristic) ===")

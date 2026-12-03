@@ -5,7 +5,7 @@ For each training instance/N, build a POOL of coarsening rollouts:
   * the current GNN's own STOCHASTIC self-rollouts (score noise).
 Evaluate each rollout end-to-end (coarsen -> adaptive QUBO -> SA -> inflate ->
 metrics) and score it with a downstream REWARD combining post/pre-repair
-feasibility and the optimality gap vs an OR-Tools reference. The highest-reward
+feasibility and the gap to an OR-Tools reference. The highest-reward
 rollout becomes the oracle; its per-level merges are the labels.
 
 Because the GNN's own rollouts are in the pool, when one beats every heuristic
@@ -47,7 +47,7 @@ GNN_P, GNN_RC = 0.5, 0.5
 
 
 def reward(m, ref_cost) -> float:
-    """Downstream reward: feasibility dominates; then optimality gap; then raw viol."""
+    """Downstream reward: feasibility dominates; then gap to OR-Tools; then pre-repair violations."""
     r = 2.0 * float(m["is_feasible"]) + 1.0 * float(m["pre_feasible"])
     if m["is_feasible"] and ref_cost and ref_cost > 0:
         gap = max(0.0, (m["total_distance"] - ref_cost) / ref_cost)

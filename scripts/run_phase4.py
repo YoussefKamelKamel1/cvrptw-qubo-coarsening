@@ -2,7 +2,7 @@
 
 Compares {none, heuristic (per-family tuned), gnn (reward-trained, fixed params)}
 on held-out test instances at multiple N, reporting BOTH feasibility (pre- and
-post-repair) AND solution-cost quality as an **optimality gap vs OR-Tools**
+post-repair) AND solution-cost quality as a **gap to OR-Tools**
 (the classical reference). Answers: does the reward-trained GNN now clearly
 beat the tuned heuristic, and how far is the whole pipeline from optimal?
 
@@ -114,7 +114,7 @@ def _summary(df) -> None:
           .unstack("condition")[order].to_string())
 
     print("\n" + "=" * 72)
-    print("OPTIMALITY GAP vs OR-Tools (mean over FEASIBLE runs; lower=better)")
+    print("GAP TO OR-Tools (mean over FEASIBLE runs; lower=better)")
     print("=" * 72)
     fe = df[df["is_feasible"]]
     print(fe.groupby(["N", "condition"])["opt_gap"].mean().mul(100).round(1)

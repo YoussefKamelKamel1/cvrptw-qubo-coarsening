@@ -59,7 +59,7 @@ def main():
     print(agg.reindex([c for c in order if c in agg.index]).to_string())
 
     fe = df[df.is_feasible]
-    print("\nOptimality gap (feasible, coarsened):")
+    print("\nGap to OR-Tools (feasible, coarsened):")
     for c in ["heuristic", "gnn"]:
         v = fe[fe.condition == c]["opt_gap"].dropna().to_numpy() * 100
         if len(v):
@@ -73,7 +73,7 @@ def main():
         print("\n=== Scaling curve: mean QUBO vars by N x condition ===")
         v = both.groupby(["N", "condition"]).num_qubo_vars.mean().round(0).unstack("condition")
         print(v[[c for c in order if c in v.columns]].to_string())
-        print("\nOptimality gap (%) by N x condition (feasible):")
+        print("\nGap to OR-Tools (%) by N x condition (feasible):")
         g = (both[both.is_feasible].groupby(["N", "condition"]).opt_gap.mean()
              .mul(100).round(1).unstack("condition"))
         print(g[[c for c in order if c in g.columns]].to_string())

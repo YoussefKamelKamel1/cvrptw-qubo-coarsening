@@ -1,7 +1,7 @@
 """OR-Tools reference cache.
 
 Solve each (instance, N) with OR-Tools once, persist to CSV, and reuse the
-near-optimal cost everywhere (label rewards, optimality gaps). Removes repeated
+near-optimal cost everywhere (label rewards, gaps to OR-Tools). Removes repeated
 2-3 s OR-Tools solves from every downstream run.
 """
 from __future__ import annotations

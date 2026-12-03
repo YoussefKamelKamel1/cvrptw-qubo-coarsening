@@ -1,7 +1,7 @@
-"""Step 2b: full-width Phase-4 evaluation (10 seeds) with optimality-gap CIs.
+"""Step 2b: full-width Phase-4 evaluation (10 seeds) with confidence intervals of the gap to OR-Tools.
 
 13 held-out test instances x 10 seeds x {none, heuristic, gnn} x N in {10,15,20},
-adaptive penalties, reward-trained GNN. Reports the optimality gap vs OR-Tools
+adaptive penalties, reward-trained GNN. Reports the gap to OR-Tools
 with bootstrap 95% CIs, a paired Wilcoxon (GNN vs heuristic), and feasibility.
 """
 import os
@@ -58,7 +58,7 @@ def main():
 
     order = ["none", "heuristic", "gnn"]
     fe = df[df.is_feasible]
-    print("=== Optimality gap vs OR-Tools (%, mean [95% CI], feasible runs) ===")
+    print("=== Gap to OR-Tools (%, mean [95% CI], feasible runs) ===")
     for N in Ns:
         print(f"-- N={N} --")
         for c in order:
@@ -66,7 +66,7 @@ def main():
             lo, hi = _boot_ci(v)
             print(f"   {c:10s}: {v.mean():6.1f}%  [{lo:5.1f}, {hi:5.1f}]  (n={len(v)})")
 
-    print("\n=== Paired Wilcoxon: GNN vs heuristic optimality gap ===")
+    print("\n=== Paired Wilcoxon: GNN vs heuristic gap to OR-Tools ===")
     piv = fe.pivot_table(index=["instance", "N", "seed"], columns="condition",
                          values="opt_gap").dropna(subset=["gnn", "heuristic"])
     g, h = piv["gnn"].to_numpy(), piv["heuristic"].to_numpy()

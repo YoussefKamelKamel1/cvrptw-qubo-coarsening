@@ -2,7 +2,7 @@
 
 OR-Tools routing solver for CVRPTW, used to:
   1. answer the question "how does the pipeline compare to a strong
-     classical solver?" (optimality gap), and
+     classical solver?" (gap to OR-Tools), and
   2. provide the near-optimal cost used to *normalise the reward* in the Phase-4
      downstream-reward GNN training.
 

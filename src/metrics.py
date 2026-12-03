@@ -92,7 +92,7 @@ def calculate_route_metrics(graph: Graph, routes: list, depot_id: str,
 
 
 def relative_cost(cost: float, reference: float) -> float:
-    """(cost - reference) / reference; the optimality/quality gap vs a reference."""
+    """(cost - reference) / reference; the gap to a reference solution."""
     if reference is None or reference == 0:
         return float("nan")
     return (cost - reference) / reference

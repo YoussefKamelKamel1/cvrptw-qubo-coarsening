@@ -3,7 +3,7 @@
 One *job* = (instance, N, seed, condition, penalty_mode, solver). ``run_one_job``
 builds the instance, coarsens (none / heuristic-tuned / heuristic-fixed / gnn),
 solves the QUBO on SA, and returns a metrics row (optionally with the OR-Tools
-optimality gap). ``run_grid`` maps jobs over a process pool.
+gap to OR-Tools). ``run_grid`` maps jobs over a process pool.
 
 Design:
   * Jobs are plain picklable dicts (Windows 'spawn' safe).
