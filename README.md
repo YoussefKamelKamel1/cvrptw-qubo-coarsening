@@ -118,6 +118,14 @@ python experiments/analyze_cost_time.py
 bash experiments/run_v2.sh
 python experiments/v3_data.py && python experiments/v3_train.py
 python experiments/v3_test.py --dataset solomon --capped
+
+# route-step limit, fleet size and vehicle cost
+python experiments/route_length_check.py --coarsen gnn --sizes 10 20 40 --tag base
+python experiments/route_length_check.py --coarsen none --sizes 10 20 40 --tag nocoarse
+python experiments/route_length_check.py --coarsen gnn --reads 1000 --sweeps 1000 --sizes 10 20 --tag budget
+python experiments/route_length_vars.py base nocoarse budget
+python experiments/exp1b_fleet_size.py
+python experiments/vehicle_cost_check.py
 ```
 
 The Gehring-Homberger and EURO instances are not included. Extract the

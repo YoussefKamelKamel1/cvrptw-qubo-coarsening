@@ -93,7 +93,7 @@ def penalties():
     fig, ax = plt.subplots(figsize=(5.5, 3.6))
     ax.bar(x - w/2, stat, w, label="static", color="#ff7f0e")
     ax.bar(x + w/2, adap, w, label="adaptive", color="#1f77b4")
-    ax.set_yscale("log"); ax.set_ylabel("QUBO dynamic range (max/min)")
+    ax.set_yscale("log"); ax.set_ylabel("QUBO coefficient range (max/min)")
     ax.set_xticks(x); ax.set_xticklabels(insts); ax.legend(fontsize=9)
     save(fig, "fig_phase2_dynrange")
 

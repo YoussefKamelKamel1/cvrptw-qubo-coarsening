@@ -1,6 +1,6 @@
 """fig_learned_stop -> figures/.
 
-Two panels vs N: coarsened feasibility and gap to the OR-Tools reference, for a
+Two panels vs N: final feasibility and gap to the OR-Tools reference, for a
 fixed coarsening depth (P=0.5) versus a learned stopping threshold. Learned
 stopping lowers the gap but also lowers feasibility -- it shifts along the
 feasibility/cost frontier rather than dominating fixed depth.
@@ -34,7 +34,7 @@ def main():
             a1.plot(feas.index, feas[v], ls, color=col, label=lab)
         if v in gap:
             a2.plot(gap.index, gap[v], ls, color=col, label=lab)
-    a1.set_xlabel("customers $N$"); a1.set_ylabel("coarsened feasibility (%)")
+    a1.set_xlabel("customers $N$"); a1.set_ylabel("final feasibility (%)")
     a1.set_title("Feasibility"); a1.set_xticks(Ns); a1.legend(fontsize=9)
     a2.set_xlabel("customers $N$"); a2.set_ylabel("gap to OR-Tools reference (%)")
     a2.set_title("Cost"); a2.set_xticks(Ns); a2.legend(fontsize=9)
